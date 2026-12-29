@@ -1,0 +1,12 @@
+media: media
+content:
+  - name: works
+    type: collection
+    path: content/works
+    fields:
+      - name: title
+        type: string
+      - name: body
+        type: rich-text
+      - name: vimeo
+        type: text
