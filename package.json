@@ -1,5 +1,6 @@
 {
   "name": "all-rites-reserved",
+  "packageManager": "pnpm@10.11.1",
   "type": "module",
   "version": "0.0.1",
   "engines": {
