@@ -1,6 +1,6 @@
 media: media
 content:
-  - name: works
+  - name: Works
     type: collection
     path: content/works
     fields:
