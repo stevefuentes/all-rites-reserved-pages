@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Work from '../components/Work.astro';
+
+import { getCollection } from 'astro:content';
+const works = await getCollection('works');
+---
+
+<BaseLayout title="Works">
+  {works.map((work) => (
+    <Work {...work.data}/>
+  ))}
+</BaseLayout>

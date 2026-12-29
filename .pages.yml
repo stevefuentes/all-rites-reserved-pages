@@ -1,12 +1,32 @@
 media: media
 content:
-  - name: Works
+  - name: works
+    label: Works
     type: collection
     path: content/works
     fields:
       - name: title
         type: string
-      - name: body
+      - name: description
         type: rich-text
       - name: vimeo
         type: text
+  - name: Settings
+    type: file
+    path: content/settings
+    fields:
+      - name: logo
+        type: image
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link Text
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true

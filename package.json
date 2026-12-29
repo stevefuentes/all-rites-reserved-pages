@@ -1,0 +1,23 @@
+{
+  "name": "all-rites-reserved",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "predev": "node scripts/generate-content-config.mjs",
+    "dev": "node scripts/watch-pages-config.mjs & astro dev",
+    "prebuild": "node scripts/generate-content-config.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "chokidar": "^6.0.1",
+    "yaml": "^2.9.1"
+  }
+}

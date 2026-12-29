@@ -1,0 +1,8 @@
+---
+import fs from 'node:fs';
+import YAML from 'yaml';
+
+`const settings = YAML.parse(
+  fs.readFileSync('../content/settings.yml', 'utf8')
+);`
+---
