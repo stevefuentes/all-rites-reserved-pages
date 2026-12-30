@@ -22,10 +22,20 @@ content:
             - { value: documentary, label: Documentary }
             - { value: commercial-branded, label: Commercial / Branded }
             - { value: installation, label: Installation }
+  - name: facts
+    label: Facts
+    type: file
+    path: content/facts
+    fields:
+      - name: image
+        type: image
+      - name: bio
+        type: rich-text
+    
   - name: theme
     label: Theme
     type: file
-    path: content/theme.yml
+    path: content/theme
     fields:
       - name: cssVars
         label: CSS Variables
