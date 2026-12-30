@@ -10,8 +10,10 @@ export const collections = {
     }),
     schema: z.object({
       "title": z.string().optional(),
+      "thumbnail": z.string().optional(),
       "description": z.string().optional(),
       "vimeo": z.string().optional(),
+      "categories": z.array(z.enum(["narrative", "documentary", "commercial-branded", "installation"])).optional(),
     }),
   }),
 };

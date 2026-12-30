@@ -1,13 +1,29 @@
 ---
+import styles from '../css/site.module.css';
+import { readYaml } from '../lib/yaml';
+
 import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
 const { title = 'My Website' } = Astro.props;
 
+const theme = readYaml('theme.yml');
+
+const vars: string[] = [];
+
+if (theme && typeof theme === 'object') {
+  for (const [key, value] of Object.entries(theme)) {
+    if (value == null) continue;
+    vars.push(`--${key}: ${value}`);
+  }
+}
+
+const cssVars = vars.length ? vars.join('; ') : undefined;
 ---
 <html lang="en">
 	<Head title={title}/>	
-	<body>
+	<body class={styles.body} style={cssVars}>
 		<Header/>
 		    <main>
       			<slot />

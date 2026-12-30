@@ -89,6 +89,7 @@ function schemaFor(field) {
 
       break;
     }
+    case 'color': schema = 'z.string()'; break;
     case 'boolean':
       schema = 'z.boolean()';
       break;

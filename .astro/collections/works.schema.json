@@ -5,11 +5,26 @@
     "title": {
       "type": "string"
     },
+    "thumbnail": {
+      "type": "string"
+    },
     "description": {
       "type": "string"
     },
     "vimeo": {
       "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "narrative",
+          "documentary",
+          "commercial-branded",
+          "installation"
+        ]
+      }
     },
     "$schema": {
       "type": "string"

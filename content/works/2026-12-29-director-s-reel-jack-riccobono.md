@@ -1,6 +1,6 @@
 ---
 title: DIRECTOR'S REEL // Jack Riccobono
-vimeo: https://vimeo.com/504075643
+thumbnail: uploads/01-directors-reel-jack-riccobono.jpg
 categories:
   - narrative
 ---

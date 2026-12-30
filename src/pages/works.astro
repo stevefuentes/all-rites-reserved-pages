@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import styles from '../css/Works.module.css';
 import Work from '../components/Work.astro';
 
 import { getCollection } from 'astro:content';
@@ -9,8 +10,10 @@ const works = await getCollection('works');
 ---
 
 <BaseLayout title="Works">
-  {works.map((work) => (
-    <Work {...work.data} />
+  <section class={styles.works}>
+    {works.map((work) => (
+      <Work {...work.data} />
 
-  ))}
+    ))}
+  </section>
 </BaseLayout>
