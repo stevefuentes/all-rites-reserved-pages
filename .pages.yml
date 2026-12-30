@@ -69,8 +69,8 @@ content:
             label: URL
             type: string
             required: true
-      - name: links
-        label: Links
+      - name: navigation_links
+        label: Navigation Links
         type: object
         list: true
         fields:
