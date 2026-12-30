@@ -50,35 +50,52 @@ content:
               - name: value
                 label: Value
                 type: string
-  - name: Settings
+  - name: settings
+    label: Settings
     type: file
     path: content/settings
     fields:
-      - name: logo
-        type: image
-      - name: links
-        label: Social Media
+      - name: general
+        label: General
         type: object
-        list: true
         fields:
-          - name: label
-            label: Link Text
+          - name: email
+            label: Email
             type: string
-            required: true
-          - name: url
-            label: URL
-            type: string
-            required: true
-      - name: navigation_links
-        label: Navigation Links
+      - name: header
+        label: Header
         type: object
-        list: true
         fields:
-          - label: Label
-            name: label
-            type: string
-            required: true
-          - label: URL
-            name: url
-            type: string
-            required: true
+          - name: logo
+            label: Logo
+            type: image
+          - name: navigation_links
+            label: Navigation Links
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: links
+            label: Social Media
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Link Text
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
