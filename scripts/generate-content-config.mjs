@@ -66,7 +66,29 @@ function schemaFor(field) {
     case 'number':
       schema = 'z.number()';
       break;
+    case 'select': {
+      const rawValues = field.options?.values;
 
+      if (Array.isArray(rawValues) && rawValues.length > 0) {
+        const enumValues = rawValues.map((item) => {
+          if (typeof item === 'string') return item;
+          if (item && typeof item === 'object' && item.value !== undefined) {
+            return String(item.value);
+          }
+          throw new Error(
+            `Invalid select option for field "${field.name}"`
+          );
+        });
+
+        schema = `z.enum([${enumValues
+          .map((v) => JSON.stringify(v))
+          .join(', ')}])`;
+      } else {
+        schema = 'z.string()';
+      }
+
+      break;
+    }
     case 'boolean':
       schema = 'z.boolean()';
       break;
