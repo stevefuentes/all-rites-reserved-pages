@@ -77,6 +77,4 @@ export function initCategoryFilter({
       applyFilter(btn.dataset.filter ?? 'all');
     });
   }
-
-  applyFilter('all');
 }

@@ -1,32 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import styles from '../css/Works.module.css';
+import styles from '../css/works.module.css';
 import Work from '../components/Work.astro';
-import { readYaml } from '../lib/helpers';
 
 import { getCollection } from 'astro:content';
-const config = readYaml('.pages.yml', '.');
-const worksData = config?.content?.find((item: any) => item?.name === 'works');
-const categories =
-  worksData?.fields?.find((field: any) => field?.name === 'categories')?.options?.values ?? [];
-  
+import CategoriesFIlter from '../components/CategoriesFIlter.astro';
 const works = await getCollection('works');
 
 ---
-<script>
-  import { initCategoryFilter } from '../lib/helpers';  
-  initCategoryFilter();
-</script>
 
 <BaseLayout title="Works">
-  <div class="filters">
-    <button type="button" data-filter="all">All</button>
-    {categories.map((cat) => (
-      <button type="button" data-filter={cat.value}>
-        {cat.label}
-      </button>
-    ))}
-  </div>
+  <CategoriesFIlter />  
   <section class={styles.works} style="view-transition-name: works-grid;">
     {works.map((work) => (
       <Work {...work.data} />

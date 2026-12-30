@@ -1,0 +1,21 @@
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 10px;
+
+  button {
+    padding: 6px 7px;
+    border: 1px solid #717175;
+    color: #717175;
+    background-color: transparent;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:global(.is-active),
+    &:hover {
+      border-color: #fff;
+      color: #fff;
+    }
+  }
+}
