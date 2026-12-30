@@ -7,6 +7,8 @@ content:
     fields:
       - name: title
         type: string
+      - name: thumbnail
+        type: image
       - name: description
         type: rich-text
       - name: vimeo
