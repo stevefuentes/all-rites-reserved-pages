@@ -1,4 +1,7 @@
 cssVars:
   - name: text-color
-    value: "#A70A0A"
+    value: "#ffffff"
+    _block: color_var
+  - name: background-color
+    value: "#000000"
     _block: color_var

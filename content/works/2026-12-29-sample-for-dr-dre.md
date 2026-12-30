@@ -1,5 +1,5 @@
 ---
 title: Sample for Dr Dre
-thumbnail: uploads/24-sample-for-dr-dre.jpeg
+thumbnail: blob/main/media/24-sample-for-dr-dre.jpeg
 categories: []
 ---

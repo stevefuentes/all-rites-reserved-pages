@@ -1,6 +1,6 @@
 ---
 title: ACTIVEVIEWER // Installation
-thumbnail: uploads/23-activeviewer-installation.jpg
+thumbnail: blob/main/media/23-activeviewer-installation.jpg
 categories:
   - installation
 ---

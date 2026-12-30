@@ -1,6 +1,6 @@
 ---
 title: AFTERWARD // Feature
-thumbnail: uploads/16-afterward-feature.jpg
+thumbnail: blob/main/media/16-afterward-feature.jpg
 categories:
   - documentary
 ---
