@@ -20,7 +20,7 @@ for (const item of items) {
   const slug = slugify(item.title);
   const frontmatter = YAML.stringify({
     title: item.title,
-    thumbnail: 'blob/main/media/' + item.thumbnail,
+    thumbnail: 'media/' + item.thumbnail,
     categories: item.categories ?? [],
     ...(item.url ? { url: item.url } : {}),
   });
