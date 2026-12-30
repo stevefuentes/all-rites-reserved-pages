@@ -1,10 +1,13 @@
 ---
-logo: /media/arr-logo.svg
-navigation_links:
-  - label: Works
-    url: /works
-  - label: Facts
-    url: /facts
-  - label: Vault
-    url: /vault
+general:
+  email: info@allritesreserved.com
+header:
+  logo: /media/arr-logo.svg
+  navigation_links:
+    - label: Works
+      url: /works
+    - label: facts
+      url: /facts
+    - label: Vault
+      url: /vault
 ---
