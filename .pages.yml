@@ -13,6 +13,15 @@ content:
         type: rich-text
       - name: vimeo
         type: text
+      - name: categories               
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: narrative, label: Narrative }
+            - { value: documentary, label: Documentary }
+            - { value: commercial-branded, label: Commercial / Branded }
+            - { value: installation, label: Installation }
   - name: Settings
     type: file
     path: content/settings
