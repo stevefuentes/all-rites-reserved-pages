@@ -10,6 +10,7 @@ export const collections = {
     }),
     schema: z.object({
       "title": z.string().optional(),
+      "order": z.number().default(999),
       "thumbnail": z.string().optional(),
       "description": z.string().optional(),
       "vimeo": z.string().optional(),

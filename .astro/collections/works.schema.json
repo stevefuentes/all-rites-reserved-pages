@@ -5,6 +5,10 @@
     "title": {
       "type": "string"
     },
+    "order": {
+      "default": 999,
+      "type": "number"
+    },
     "thumbnail": {
       "type": "string"
     },

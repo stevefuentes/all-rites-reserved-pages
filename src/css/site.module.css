@@ -1,8 +1,13 @@
 :root{
     --text-color: #ffffff;
     --background-color:black;
+    --max-site-width:1400px;
 }
 body{
     background-color: var(--background-color);
     color: var(--text-color);
+}
+main{
+    max-width: var(--max-site-width);
+    margin: 0 auto;
 }

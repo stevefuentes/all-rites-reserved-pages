@@ -6,28 +6,36 @@ content:
     label: Works
     type: collection
     path: content/works
+    sort: [order, title]
+    default:
+      sort: order
+      order: asc
     fields:
-      - name: title
-        type: string
-      - name: thumbnail
-        type: image
-      - name: description
-        type: rich-text
-      - name: vimeo
-        type: text
-      - name: categories               
-        type: select
-        options:
-          multiple: true
-          values:
-            - { value: narrative, label: Narrative }
-            - { value: documentary, label: Documentary }
-            - { value: commercial-branded, label: Commercial / Branded }
-            - { value: installation, label: Installation }
+    - name: title
+      type: string
+    - name: order
+      label: Sort Order
+      type: number
+      default: 999
+    - name: thumbnail
+      type: image
+    - name: description
+      type: rich-text
+    - name: vimeo
+      type: text
+    - name: categories
+      type: select
+      options:
+        multiple: true
+        values:
+          - { value: narrative, label: Narrative }
+          - { value: documentary, label: Documentary }
+          - { value: commercial-branded, label: Commercial / Branded }
+          - { value: installation, label: Installation }
   - name: facts
     label: Facts
     type: file
-    path: content/facts
+    path: content/facts.yml
     fields:
       - name: image
         type: image
@@ -37,7 +45,7 @@ content:
   - name: theme
     label: Theme
     type: file
-    path: content/theme
+    path: content/theme.yml
     fields:
       - name: cssVars
         label: CSS Variables
@@ -65,7 +73,7 @@ content:
   - name: settings
     label: Settings
     type: file
-    path: content/settings
+    path: content/settings.yml
     fields:
       - name: general
         label: General

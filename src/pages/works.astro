@@ -6,6 +6,16 @@ import Work from '../components/Work.astro';
 import { getCollection } from 'astro:content';
 import CategoriesFIlter from '../components/CategoriesFIlter.astro';
 const works = await getCollection('works');
+const sortedWorks = [...works].sort((a, b) => {
+  const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+  const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+
+  if (orderA !== orderB) {
+    return orderA - orderB;
+  }
+
+  return a.data.title.localeCompare(b.data.title);
+});
 
 ---
 

@@ -1,8 +1,9 @@
 ---
-import fs from 'node:fs';
-import YAML from 'yaml';
+import { readYaml } from '../lib/helpers';
+// import styles from '../css/categories.module.css';
+const settings = readYaml('settings.yml');
 
-`const settings = YAML.parse(
-  fs.readFileSync('../content/settings.yml', 'utf8')
-);`
 ---
+<footer>
+  { settings.general.email }
+</footer>
