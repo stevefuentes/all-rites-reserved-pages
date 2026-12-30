@@ -57,7 +57,7 @@ content:
       - name: logo
         type: image
       - name: links
-        label: Links
+        label: Social Media
         type: object
         list: true
         fields:
@@ -67,5 +67,18 @@ content:
             required: true
           - name: url
             label: URL
+            type: string
+            required: true
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - label: Label
+            name: label
+            type: string
+            required: true
+          - label: URL
+            name: url
             type: string
             required: true
