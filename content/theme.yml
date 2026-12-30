@@ -1,0 +1,4 @@
+cssVars:
+  - name: text-color
+    value: "#A70A0A"
+    _block: color_var
