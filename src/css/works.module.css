@@ -1,4 +1,16 @@
-/* WorksGrid.module.css */
+:global(::view-transition-old(works-grid)),
+:global(::view-transition-new(works-grid)) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(::view-transition-group(works-grid)),
+  :global(::view-transition-old(works-grid)),
+  :global(::view-transition-new(works-grid)) {
+    animation: none !important;
+  }
+}
 .works {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

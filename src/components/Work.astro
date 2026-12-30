@@ -1,8 +1,8 @@
 ---
 const { title, vimeo, thumbnail, categories } = Astro.props;
 ---
-<div data-categories={ categories.join(',')}>
-    <h2>{title}</h2>
+<div data-categories={ categories.join(',')}>    
     {vimeo && <p>{vimeo}</p>}
     {thumbnail && <img src={thumbnail} alt={title} />}
+    <h2>{title}</h2>
 </div>
