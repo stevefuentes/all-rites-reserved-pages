@@ -5,7 +5,7 @@ content:
   - name: works
     label: Works
     type: file
-    path: content/works.json
+    path: content/works.yml
     fields:
       - name: items
         label: Works
