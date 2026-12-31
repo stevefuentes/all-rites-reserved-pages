@@ -2,28 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import styles from '../css/works.module.css';
 import Work from '../components/Work.astro';
-
 import { getCollection } from 'astro:content';
-import CategoriesFIlter from '../components/CategoriesFIlter.astro';
-const works = await getCollection('works');
-const sortedWorks = [...works].sort((a, b) => {
-  const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
-  const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+import CategoriesFilter from '../components/CategoriesFilter.astro';
 
-  if (orderA !== orderB) {
-    return orderA - orderB;
-  }
+const worksEntries = await getCollection('works');
 
-  return a.data.title.localeCompare(b.data.title);
-});
-
+const works = worksEntries
+  .sort((a, b) => Number(a.id) - Number(b.id))
+  .map((entry) => entry.data);
 ---
 
 <BaseLayout title="Works">
-  <CategoriesFIlter />  
+  <CategoriesFilter />  
   <section class={styles.works} style="view-transition-name: works-grid;">
     {works.map((work) => (
-      <Work {...work.data} />
+      <Work {...work} />
 
     ))}
   </section>

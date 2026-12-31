@@ -1,9 +1,13 @@
 ---
 import { readYaml } from '../lib/helpers';
-// import styles from '../css/categories.module.css';
-const settings = readYaml('settings.yml');
+import styles from '../css/Footer.module.css';
+import { getCollection } from 'astro:content';
+
+const [settingsEntry] = await getCollection('settings');
+const settings = settingsEntry?.data;
 
 ---
-<footer>
-  { settings.general.email }
+<pre>{JSON.stringify(settings,null, 2)}</pre>
+<footer class={styles.footer}>
+  <!-- { settings.general.email } -->
 </footer>

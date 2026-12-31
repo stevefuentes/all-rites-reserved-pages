@@ -1,37 +1,86 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "title": {
-      "type": "string"
-    },
-    "order": {
-      "default": 999,
-      "type": "number"
-    },
-    "thumbnail": {
-      "type": "string"
-    },
-    "description": {
-      "type": "string"
-    },
-    "vimeo": {
-      "type": "string"
-    },
-    "categories": {
+  "anyOf": [
+    {
       "type": "array",
       "items": {
-        "type": "string",
-        "enum": [
-          "narrative",
-          "documentary",
-          "commercial-branded",
-          "installation"
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "vimeo": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "narrative",
+                "documentary",
+                "commercial-branded",
+                "installation"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id"
         ]
       }
     },
-    "$schema": {
-      "type": "string"
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "vimeo": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "narrative",
+                "documentary",
+                "commercial-branded",
+                "installation"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
     }
-  }
+  ]
 }

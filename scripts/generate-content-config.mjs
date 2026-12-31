@@ -1,4 +1,3 @@
-
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
@@ -14,15 +13,14 @@ if (!fs.existsSync(configPath)) {
 const config = YAML.parse(fs.readFileSync(configPath, 'utf8'));
 
 if (!Array.isArray(config.content)) {
-  throw new Error('.pages.yml must contain a content collection');
+  throw new Error('.pages.yml must contain a content array');
 }
 
-const collections = config.content.filter(
-  (item) => item.type === 'collection'
-);
+const collections = config.content.filter((item) => item.type === 'collection');
+const fileEntries = config.content.filter((item) => item.type === 'file');
 
-if (!collections.length) {
-  throw new Error('No collections found in .pages.yml');
+if (!collections.length && !fileEntries.length) {
+  throw new Error('No collections or file entries found in .pages.yml');
 }
 
 function identifier(value) {
@@ -34,8 +32,8 @@ function identifier(value) {
 }
 
 // Generate a Zod schema for an individual field.
-// Supports nested objects and arrays recursively.
-function schemaFor(field) {
+// Supports nested objects, blocks, and arrays recursively.
+function schemaFor(field, baseIndent = 6) {
   if (!field.name || !field.type) {
     throw new Error('Every field needs a name and type');
   }
@@ -66,6 +64,7 @@ function schemaFor(field) {
     case 'number':
       schema = 'z.number()';
       break;
+
     case 'select': {
       const rawValues = field.options?.values;
 
@@ -89,7 +88,7 @@ function schemaFor(field) {
 
       break;
     }
-    case 'color': schema = 'z.string()'; break;
+
     case 'boolean':
       schema = 'z.boolean()';
       break;
@@ -103,19 +102,67 @@ function schemaFor(field) {
 
       const nestedFields = field.fields
         .map((nestedField) => {
-          const nestedSchema = schemaFor(nestedField);
-
+          const nestedSchema = schemaFor(nestedField, baseIndent + 2);
           if (!nestedSchema) return null;
-
-          return `      ${JSON.stringify(nestedField.name)}: ${nestedSchema},`;
+          return `${' '.repeat(baseIndent + 2)}${JSON.stringify(nestedField.name)}: ${nestedSchema},`;
         })
         .filter(Boolean);
 
       schema = [
         'z.object({',
         ...nestedFields,
-        '    })',
+        `${' '.repeat(baseIndent)}})`,
       ].join('\n');
+
+      break;
+    }
+
+    case 'block': {
+      if (Array.isArray(field.blocks) && field.blocks.length > 0) {
+        const blockSchemas = field.blocks.map((block) => {
+          const nestedFields = (block.fields ?? [])
+            .map((nestedField) => {
+              const nestedSchema = schemaFor(nestedField, baseIndent + 4);
+              if (!nestedSchema) return null;
+              return `${' '.repeat(baseIndent + 4)}${JSON.stringify(nestedField.name)}: ${nestedSchema},`;
+            })
+            .filter(Boolean);
+
+          const typeLiteral = block.name
+            ? `${' '.repeat(baseIndent + 4)}type: z.literal(${JSON.stringify(block.name)}),`
+            : '';
+
+          return [
+            'z.object({',
+            typeLiteral,
+            ...nestedFields,
+            `${' '.repeat(baseIndent + 2)}})`,
+          ]
+            .filter(Boolean)
+            .join('\n');
+        });
+
+        schema =
+          blockSchemas.length === 1
+            ? blockSchemas[0]
+            : `z.union([\n${blockSchemas.map((s) => `${' '.repeat(baseIndent + 2)}${s}`).join(',\n')},\n${' '.repeat(baseIndent)}])`;
+      } else if (Array.isArray(field.fields) && field.fields.length > 0) {
+        const nestedFields = field.fields
+          .map((nestedField) => {
+            const nestedSchema = schemaFor(nestedField, baseIndent + 2);
+            if (!nestedSchema) return null;
+            return `${' '.repeat(baseIndent + 2)}${JSON.stringify(nestedField.name)}: ${nestedSchema},`;
+          })
+          .filter(Boolean);
+
+        schema = [
+          'z.object({',
+          ...nestedFields,
+          `${' '.repeat(baseIndent)}})`,
+        ].join('\n');
+      } else {
+        schema = 'z.record(z.string(), z.unknown())';
+      }
 
       break;
     }
@@ -127,8 +174,6 @@ function schemaFor(field) {
       );
   }
 
-  // Support list: true, list configuration objects,
-  // and multiple select/reference fields.
   const isList =
     Boolean(field.list) ||
     field.options?.multiple === true;
@@ -140,7 +185,6 @@ function schemaFor(field) {
       if (field.list.min !== undefined) {
         schema += `.min(${field.list.min})`;
       }
-
       if (field.list.max !== undefined) {
         schema += `.max(${field.list.max})`;
       }
@@ -149,13 +193,11 @@ function schemaFor(field) {
     if (field.options?.min !== undefined) {
       schema += `.min(${field.options.min})`;
     }
-
     if (field.options?.max !== undefined) {
       schema += `.max(${field.options.max})`;
     }
   }
 
-  // Apply default values.
   if (field.default !== undefined) {
     schema += `.default(${JSON.stringify(field.default)})`;
   } else if (field.required !== true) {
@@ -165,14 +207,26 @@ function schemaFor(field) {
   return schema;
 }
 
-// Build the generated Astro content config.
+const usesYamlParserInFileLoader = fileEntries.some((entry) =>
+  /\.(ya?ml)$/i.test(entry.path ?? '')
+);
+
+const loaderImports = [
+  fileEntries.length > 0 ? 'file' : null,
+  collections.length > 0 ? 'glob' : null,
+].filter(Boolean);
+
 const lines = [
   "import { defineCollection } from 'astro:content';",
-  "import { glob } from 'astro/loaders';",
+  `import { ${loaderImports.join(', ')} } from 'astro/loaders';`,
   "import { z } from 'astro/zod';",
-  '',
-  'export const collections = {',
 ];
+
+if (usesYamlParserInFileLoader) {
+  lines.push("import YAML from 'yaml';");
+}
+
+lines.push('', 'export const collections = {');
 
 const usedNames = new Set();
 
@@ -182,11 +236,9 @@ for (const collection of collections) {
   }
 
   const name = identifier(collection.name);
-
   if (usedNames.has(name)) {
     throw new Error(`Duplicate collection name: "${name}"`);
   }
-
   usedNames.add(name);
 
   const base = `./${collection.path.replace(/^\.\//, '')}`;
@@ -199,12 +251,9 @@ for (const collection of collections) {
   lines.push('    schema: z.object({');
 
   for (const field of collection.fields ?? []) {
-    const schema = schemaFor(field);
-
+    const schema = schemaFor(field, 6);
     if (schema) {
-      lines.push(
-        `      ${JSON.stringify(field.name)}: ${schema},`
-      );
+      lines.push(`      ${JSON.stringify(field.name)}: ${schema},`);
     }
   }
 
@@ -212,12 +261,69 @@ for (const collection of collections) {
   lines.push('  }),');
 }
 
-lines.push('};');
-lines.push('');
+for (const entry of fileEntries) {
+  if (!entry.name || !entry.path) {
+    throw new Error('Each file entry needs a name and path');
+  }
+
+  const name = identifier(entry.name);
+  if (usedNames.has(name)) {
+    throw new Error(`Duplicate collection name: "${name}"`);
+  }
+  usedNames.add(name);
+
+  const base = `./${entry.path.replace(/^\.\//, '')}`;
+  const isYaml = /\.(ya?ml)$/i.test(entry.path);
+
+  const listWrapper = (entry.fields ?? []).find(
+    (f) => f.type === 'object' && f.list && Array.isArray(f.fields)
+  );
+
+lines.push(`  ${name}: defineCollection({`);
+
+  if (isYaml || listWrapper) {
+    const listKey = listWrapper?.name ?? 'items';
+    const fallbackId = JSON.stringify(name);
+    lines.push(`    loader: file(${JSON.stringify(base)}, {`);
+    lines.push('      parser: (text) => {');
+    lines.push(
+      isYaml
+        ? '        const parsed = YAML.parse(text);'
+        : '        const parsed = JSON.parse(text);'
+    );
+    lines.push('        if (!parsed || typeof parsed !== "object") return [];');
+    lines.push('        if (Array.isArray(parsed)) {');
+    lines.push('          return parsed.map((row, index) => ({ id: String(row?.id ?? index), ...row }));');
+    lines.push('        }');
+    lines.push(`        if (Array.isArray(parsed?.[${JSON.stringify(listKey)}])) {`);
+    lines.push(`          return parsed[${JSON.stringify(listKey)}].map((row, index) => ({ id: String(row?.id ?? index), ...row }));`);
+    lines.push('        }');
+    lines.push(`        return [{ id: String(parsed?.id ?? ${fallbackId}), ...parsed }];`);
+    lines.push('      },');
+    lines.push('    }),');
+  } else {
+    lines.push(`    loader: file(${JSON.stringify(base)}),`);
+  }
+  lines.push('    schema: z.object({');
+  lines.push('      id: z.string(),');
+
+  const recordFields = listWrapper ? listWrapper.fields : (entry.fields ?? []);
+  for (const field of recordFields) {
+    const schema = schemaFor(field, 6);
+    if (schema) {
+      lines.push(`      ${JSON.stringify(field.name)}: ${schema},`);
+    }
+  }
+
+  lines.push('    }),');
+  lines.push('  }),');
+}
+
+lines.push('};', '');
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-
 fs.writeFileSync(outputPath, lines.join('\n'));
 
+const allNames = [...collections, ...fileEntries].map((c) => c.name);
 console.log(`Generated ${outputPath}`);
-console.log(`Collections: ${collections.map(c => c.name).join(', ')}`);
+console.log(`Entries: ${allNames.join(', ')}`);

@@ -2,10 +2,12 @@
 import { readYaml } from '../lib/helpers';
 import styles from '../css/categories.module.css';
 
-const config = readYaml('.pages.yml', '.');
-const worksData = config?.content?.find((item: any) => item?.name === 'works');
+const config = readYaml<{ content?: Array<Record<string, any>> }>('.pages.yml', '.');
+const worksData = config?.content?.find((item) => item?.name === 'works');
+const itemsField = worksData?.fields?.find((field) => field?.name === 'items');
+const workFields = itemsField?.fields ?? worksData?.fields ?? [];
 const categories =
-  worksData?.fields?.find((field: any) => field?.name === 'categories')?.options?.values ?? [];
+  workFields.find((field) => field?.name === 'categories')?.options?.values ?? [];
 ---  
 <script>
   import { initCategoryFilter } from '../lib/helpers';  

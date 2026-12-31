@@ -1,0 +1,4 @@
+footer{
+    max-width: var(--max-site-width);
+    margin: 0 auto;
+}
