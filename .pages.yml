@@ -10,7 +10,9 @@ content:
       - name: items
         label: Works
         type: object
-        list: true
+        list:
+          collapsible:
+            summary: "{index}. {title}"
         fields:
           - name: title
             type: string
