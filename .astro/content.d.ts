@@ -244,7 +244,43 @@ declare module 'astro:content' {
 		: any;
 
 	type DataEntryMap = {
-		
+		"facts": Record<string, {
+  id: string;
+  body?: string;
+  collection: "facts";
+  data: InferEntrySchema<"facts">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
+"settings": Record<string, {
+  id: string;
+  body?: string;
+  collection: "settings";
+  data: InferEntrySchema<"settings">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
+"theme": Record<string, {
+  id: string;
+  body?: string;
+  collection: "theme";
+  data: InferEntrySchema<"theme">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
+"works": Record<string, {
+  id: string;
+  body?: string;
+  collection: "works";
+  data: InferEntrySchema<"works">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
+
 	};
 
 	type ExtractLoaderTypes<T> = T extends import('astro/loaders').LiveLoader<
@@ -274,6 +310,6 @@ declare module 'astro:content' {
 		LiveContentConfig['collections'][C]['loader']
 	>;
 
-	export type ContentConfig = never;
+	export type ContentConfig = typeof import("../src/content.config.js");
 	export type LiveContentConfig = never;
 }

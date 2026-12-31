@@ -1,9 +1,10 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import styles from '../css/works.module.css';
-import Work from '../components/Work.astro';
 import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoriesFilter from '../components/CategoriesFilter.astro';
+import Theater from '../components/Theater.astro';
+import Work from '../components/Work.astro';
+import styles from '../css/works.module.css';
 
 const worksEntries = await getCollection('works');
 
@@ -13,11 +14,11 @@ const works = worksEntries
 ---
 
 <BaseLayout title="Works">
+  <Theater />
   <CategoriesFilter />  
   <section class={styles.works} style="view-transition-name: works-grid;">
     {works.map((work) => (
       <Work {...work} />
-
     ))}
   </section>
 </BaseLayout>

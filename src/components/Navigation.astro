@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+
+const [settingsEntry] = await getCollection('settings');
+const settings = settingsEntry?.data;
+const { class: className } = Astro.props;
+---
+<nav class={className}>
+    <ul>
+            {settings.header.navigation_links.map((link) => (
+        <li>
+            <a href={link.url}>{link.label}</a>
+        </li>
+        ))}
+    </ul>
+</nav>

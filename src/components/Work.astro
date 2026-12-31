@@ -1,8 +1,21 @@
 ---
-const { title, vimeo, thumbnail, categories } = Astro.props;
+const { title = '', vimeo, thumbnail, description, categories} = Astro.props;
 ---
-<div data-categories={ categories.join(',')}>    
-    {vimeo && <p>{vimeo}</p>}
+
+<div data-categories={categories.join(',')}>
+  <button
+    type="button"
+    data-work-open
+    data-title={title}
+    data-vimeo={vimeo}
+    data-categories={categories.join(' · ')}
+    aria-pressed="false"
+  >
     {thumbnail && <img src={thumbnail} alt={title} />}
     <h2>{title}</h2>
+
+    {description && (
+      <template data-work-desc set:html={description} />
+    )}
+  </button>
 </div>

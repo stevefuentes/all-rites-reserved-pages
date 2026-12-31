@@ -2,12 +2,20 @@
     --text-color: #ffffff;
     --background-color:black;
     --max-site-width:1400px;
+    --site-padding: 20px;
+    --header-height: 60px;
 }
 body{
     background-color: var(--background-color);
     color: var(--text-color);
+    position: relative;
+    margin:0;
+    height: 100%;
+    width: 100%;
+    padding:0;
 }
 main{
     max-width: var(--max-site-width);
-    margin: 0 auto;
+    margin:  0 auto;
+    padding: 0 var(--site-padding);
 }

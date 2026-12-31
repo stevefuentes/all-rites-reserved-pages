@@ -7,7 +7,8 @@ const [settingsEntry] = await getCollection('settings');
 const settings = settingsEntry?.data;
 
 ---
-<pre>{JSON.stringify(settings,null, 2)}</pre>
 <footer class={styles.footer}>
-  <!-- { settings.general.email } -->
+  <div>
+  { settings.general.email }
+  </div>
 </footer>

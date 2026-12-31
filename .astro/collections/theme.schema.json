@@ -16,7 +16,7 @@
                 {
                   "type": "object",
                   "properties": {
-                    "type": {
+                    "_block": {
                       "type": "string",
                       "const": "color_var"
                     },
@@ -28,13 +28,13 @@
                     }
                   },
                   "required": [
-                    "type"
+                    "_block"
                   ]
                 },
                 {
                   "type": "object",
                   "properties": {
-                    "type": {
+                    "_block": {
                       "type": "string",
                       "const": "text_var"
                     },
@@ -46,7 +46,7 @@
                     }
                   },
                   "required": [
-                    "type"
+                    "_block"
                   ]
                 }
               ]
@@ -78,7 +78,7 @@
                 {
                   "type": "object",
                   "properties": {
-                    "type": {
+                    "_block": {
                       "type": "string",
                       "const": "color_var"
                     },
@@ -90,13 +90,13 @@
                     }
                   },
                   "required": [
-                    "type"
+                    "_block"
                   ]
                 },
                 {
                   "type": "object",
                   "properties": {
-                    "type": {
+                    "_block": {
                       "type": "string",
                       "const": "text_var"
                     },
@@ -108,7 +108,7 @@
                     }
                   },
                   "required": [
-                    "type"
+                    "_block"
                   ]
                 }
               ]

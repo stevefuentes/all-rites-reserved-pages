@@ -9,6 +9,7 @@ items:
       - installation
   - title: 1,000 GEORGE FLOYDS // Launch Film
     thumbnail: /media/04-1000-george-floyds-launch-film.jpg
+    vimeo: https://vimeo.com/631417008
     categories:
       - commercial-branded
   - title: ACTIVEVIEWER // Installation
@@ -21,15 +22,18 @@ items:
       - documentary
   - title: "AMITYVILLE: An Origin Story // Series"
     thumbnail: /media/02-amityville-an-origin-story-series.jpeg
+    vimeo: https://vimeo.com/846774052
     categories:
       - documentary
       - narrative
   - title: BMW + Jeff Koons // Commercial
     thumbnail: /media/03-bmw-jeff-koons-commercial.jpeg
+    vimeo: https://vimeo.com/594748325
     categories:
       - commercial-branded
   - title: BOXING MOM // Short
     thumbnail: /media/14-boxing-mom-short.jpg
+    vimeo: https://vimeo.com/125360133
     categories:
       - documentary
   - title: CREATORS FOR CHANGE // Branded Series
@@ -38,46 +42,57 @@ items:
       - commercial-branded
   - title: DIRECTOR'S REEL // Jack Riccobono
     thumbnail: /media/01-directors-reel-jack-riccobono.jpg
+    vimeo: https://vimeo.com/504075643
     categories:
       - narrative
   - title: DON'T CRY // Short
     thumbnail: /media/10-dont-cry-short.jpeg
+    vimeo: https://vimeo.com/63552541
     categories:
       - narrative
   - title: END OF SUMMER // Brand Film
     thumbnail: /media/12-end-of-summer-brand-film.jpg
+    vimeo: https://vimeo.com/143304985
     categories:
       - commercial-branded
   - title: FEIT // Brand Film
     thumbnail: /media/08-feit-brand-film.png
+    vimeo: https://vimeo.com/201008961
     categories:
       - commercial-branded
   - title: FIRST STEP // Series
     thumbnail: /media/17-first-step-series.jpg
+    vimeo: https://vimeo.com/209161610
     categories:
       - commercial-branded
   - title: INSPIRED BY SPORT // Series
     thumbnail: /media/06-inspired-by-sport-series.jpeg
+    vimeo: https://vimeo.com/501819167
     categories:
       - documentary
       - commercial-branded
   - title: KILLER // Short
     thumbnail: /media/09-killer-short.jpeg
+    vimeo: https://vimeo.com/64016428
     categories:
       - narrative
   - title: MAN vs MACHINE // Installation
     thumbnail: /media/19-man-vs-machine-installation.jpg
+    vimeo: https://vimeo.com/154272542
     categories:
       - installation
   - title: Sample for Dr Dre
     thumbnail: /media/24-sample-for-dr-dre.jpeg
+    vimeo: https://vimeo.com/allritesreserved/britell
     categories: []
   - title: TEA IN CHINA // Commercial
     thumbnail: /media/07-tea-in-china-commercial.jpg
+    vimeo: https://vimeo.com/37258540
     categories:
       - commercial-branded
   - title: TEL GOD TENKI // Short
     thumbnail: /media/11-tel-god-tenki-short.jpg
+    vimeo: https://vimeo.com/320644169
     categories:
       - narrative
   - title: THE COLLECTOR // Short
@@ -90,9 +105,11 @@ items:
       - narrative
   - title: THE SACRED FOOD // Short
     thumbnail: /media/15-the-sacred-food-short.jpg
+    vimeo: https://vimeo.com/58824154
     categories:
       - documentary
   - title: THE SEVENTH FIRE // Feature
     thumbnail: /media/05-the-seventh-fire-feature.jpg
+    vimeo: https://vimeo.com/118451301
     categories:
       - documentary

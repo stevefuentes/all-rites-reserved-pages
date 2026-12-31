@@ -65,12 +65,12 @@ export const collections = {
       id: z.string(),
       "cssVars": z.array(z.union([
         z.object({
-          type: z.literal("color_var"),
+          "_block": z.literal("color_var"),
           "name": z.string().optional(),
           "value": z.string().optional(),
         }),
         z.object({
-          type: z.literal("text_var"),
+          "_block": z.literal("text_var"),
           "name": z.string().optional(),
           "value": z.string().optional(),
         }),

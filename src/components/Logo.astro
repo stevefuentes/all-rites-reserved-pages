@@ -1,0 +1,23 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+const { logoPath, alt = 'Logo', class: className } = Astro.props;
+
+let svgMarkup: string | null = null;
+if (logoPath?.startsWith('/')) {
+  const filePath = path.join(process.cwd(), 'public', logoPath.replace(/^\/+/, ''));
+  if (fs.existsSync(filePath)) {
+    svgMarkup = fs.readFileSync(filePath, 'utf8')
+      .replace(/<\?xml[\s\S]*?\?>|<!DOCTYPE[\s\S]*?>/gi, '')
+      .trim();
+  }
+}
+---
+<div class="logo">
+{svgMarkup ? (    
+    <span class={className} role="img" aria-label={alt} set:html={svgMarkup} />
+) : logoPath ? (
+  <span class={className} data-svg-src={logoPath} role="img" aria-label={alt}></span>
+) : null}
+</div>

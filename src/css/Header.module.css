@@ -1,0 +1,185 @@
+@keyframes flicker {
+  from {
+    opacity: 1;
+  }
+
+  4% {
+    opacity: .9;
+  }
+
+  6% {
+    opacity: .85;
+  }
+
+  8% {
+    opacity: .95;
+  }
+
+  10% {
+    opacity: .90;
+  }
+
+  11% {
+    opacity: .922;
+  }
+
+  12% {
+    opacity: .9;
+  }
+
+  14% {
+    opacity: .95;
+  }
+
+  16% {
+    opacity: .98;
+  }
+
+  17% {
+    opacity: .9;
+  }
+
+  19% {
+    opacity: .93;
+  }
+
+  20% {
+    opacity: .99;
+  }
+
+  24% {
+    opacity: 1;
+  }
+
+  26% {
+    opacity: .94;
+  }
+
+  28% {
+    opacity: .98;
+  }
+
+  37% {
+    opacity: .93;
+  }
+
+  38% {
+    opacity: .2;
+  }
+
+  39% {
+    opacity: .96;
+  }
+
+  42% {
+    opacity: 1;
+  }
+
+  44% {
+    opacity: .97;
+  }
+
+  46% {
+    opacity: .94;
+  }
+
+  56% {
+    opacity: .9;
+  }
+
+  58% {
+    opacity: .9;
+  }
+
+  60% {
+    opacity: .99;
+  }
+
+  68% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: .9;
+  }
+
+  72% {
+    opacity: .95;
+  }
+
+  93% {
+    opacity: .93;
+  }
+
+  95% {
+    opacity: .3;
+  }
+
+  97% {
+    opacity: .93;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+.header {
+    height: var(--header-height);
+    
+    display: flex;
+    align-items: center;
+    margin: 0 var(--site-padding);
+}
+.headerInner{
+    max-width: var(--max-site-width);
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    display: inline-flex;
+    align-items: center;
+    height: var(--header-logo-height);
+
+    :global(svg) {
+      display: block;
+      height: 30px;
+      width: auto;
+      max-height: 100%;
+      animation: flicker 4.5s linear infinite;
+
+      :global(#glowgo) {
+        transition: opacity 0.6s ease-in-out;
+      }
+    }
+}
+nav {
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    > li {
+      display: inline-block;
+      position: relative;
+      margin: 0;
+      vertical-align: top;
+      margin-right: -0.25em;
+      a {
+        text-transform: uppercase;
+        color: var(--text-color);
+        display: block;
+        padding: 5px 10px;
+        text-decoration: none;
+      }
+
+      &:hover ul {
+        visibility: visible;
+        opacity: 1;
+      }
+      
+    }
+  }
+}

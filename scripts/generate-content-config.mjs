@@ -128,8 +128,8 @@ function schemaFor(field, baseIndent = 6) {
             })
             .filter(Boolean);
 
-          const typeLiteral = block.name
-            ? `${' '.repeat(baseIndent + 4)}type: z.literal(${JSON.stringify(block.name)}),`
+      const typeLiteral = block.name
+            ? `${' '.repeat(baseIndent + 4)}"_block": z.literal(${JSON.stringify(block.name)}),`
             : '';
 
           return [

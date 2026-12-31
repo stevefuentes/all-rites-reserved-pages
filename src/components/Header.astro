@@ -1,0 +1,16 @@
+---
+import styles from '../css/Header.module.css';
+import { getCollection } from 'astro:content';
+import Logo from '../components/Logo.astro';
+import Navigation from '../components/Navigation.astro';
+
+const [settingsEntry] = await getCollection('settings');
+const settings = settingsEntry?.data;
+
+---
+<header class={styles.header}>
+    <div class={ styles.headerInner}>
+        <Logo logoPath={settings.header.logo} class={styles.logo}/>
+        <Navigation class={styles.nav}/>
+    </div>
+</header>

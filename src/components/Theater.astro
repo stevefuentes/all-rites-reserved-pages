@@ -1,0 +1,135 @@
+---
+import styles from '../css/Theater.module.css';
+---
+
+<section
+  class={styles.theater}
+  data-theater
+  data-open="false"
+  aria-hidden="true"
+  inert
+  style="view-transition-name: theater;"
+>
+  <div class={styles.theaterInner}>
+    <div class={styles.theaterBar}>
+      <div class={styles.playerWrap}>
+        <iframe
+          data-theater-frame
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <aside class={styles.theaterMeta}>
+        <div class={styles.theaterHeader}>
+          <h2 data-theater-title></h2>
+          <button type="button" data-theater-close aria-label="Close player">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#fff"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg>
+            <span>&nbsp;Close Player</span>
+          </button>
+        </div>
+        <div data-theater-description></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  const theater = document.querySelector('[data-theater]') as HTMLElement | null;
+  const frame = theater?.querySelector('[data-theater-frame]') as HTMLIFrameElement | null;
+  const closeBtn = theater?.querySelector('[data-theater-close]') as HTMLButtonElement | null;
+  const titleEl = theater?.querySelector('[data-theater-title]');
+  const descEl = theater?.querySelector('[data-theater-description]');
+
+  let lastTrigger: HTMLElement | null = null;
+
+  function setTheaterState(open: boolean) {
+    if (!theater) return;
+    theater.dataset.open = String(open);
+    theater.setAttribute('aria-hidden', String(!open));
+    theater.toggleAttribute('inert', !open);
+  }
+
+  // Ensure initial state is locked out of Tab order even on client navigations
+  setTheaterState(false);
+
+  function closeTheater() {
+    if (!theater || !frame) return;
+    setTheaterState(false);
+    frame.src = '';
+
+    document.querySelectorAll('[data-work-open][data-active="true"]').forEach((el) => {
+      el.setAttribute('data-active', 'false');
+      el.setAttribute('aria-pressed', 'false');
+    });
+
+    if (lastTrigger && document.contains(lastTrigger)) {
+      lastTrigger.focus({ preventScroll: true });
+    }
+    lastTrigger = null;
+  }
+
+  function toVimeoId(input?: string): string | undefined {
+    if (!input) return undefined;
+    return (
+      input.match(/vimeo\.com\/(?:video\/)?(\d+)|^(\d+)$/)?.[1] ??
+      input.match(/(\d+)/)?.[1]
+    );
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    if (!target) return;
+
+    if (target.closest('[data-theater-close]')) {
+      closeTheater();
+      return;
+    }
+
+    const trigger = target.closest('[data-work-open]') as HTMLElement | null;
+    if (!trigger || !theater || !frame) return;
+
+    lastTrigger = trigger;
+
+    const id = trigger.dataset.vimeoId || toVimeoId(trigger.dataset.vimeo);
+    const descTemplate = trigger.querySelector('template[data-work-desc]') as HTMLTemplateElement | null;
+
+    if (titleEl) titleEl.textContent = trigger.dataset.title ?? '';
+
+    if (descEl) {
+      descEl.replaceChildren();
+      if (descTemplate) {
+        descEl.appendChild(descTemplate.content.cloneNode(true));
+      } else if (trigger.dataset.description) {
+        descEl.textContent = trigger.dataset.description;
+      }
+    }
+
+    document.querySelectorAll('[data-work-open][data-active="true"]').forEach((el) => {
+      el.setAttribute('data-active', 'false');
+      el.setAttribute('aria-pressed', 'false');
+    });
+    trigger.setAttribute('data-active', 'true');
+    trigger.setAttribute('aria-pressed', 'true');
+
+    setTheaterState(true);
+    frame.src = id
+      ? `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&byline=0&portrait=0&title=0`
+      : '';
+
+    closeBtn?.focus({ preventScroll: true });
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+       document.body.scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && theater?.dataset.open === 'true') {
+      closeTheater();
+    }
+  });
+
+  document.addEventListener('astro:before-swap', closeTheater);
+</script>
