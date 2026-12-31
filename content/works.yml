@@ -1,5 +1,98 @@
 items:
+  - title: WHITE EARTH STORIES // Photography Book
+    thumbnail: /media/22-white-earth-stories-photography-book.jpg
+    categories:
+      - installation
   - title: 1,000 GEORGE FLOYDS // Launch Film
     thumbnail: /media/04-1000-george-floyds-launch-film.jpg
     categories:
       - commercial-branded
+  - title: ACTIVEVIEWER // Installation
+    thumbnail: /media/23-activeviewer-installation.jpg
+    categories:
+      - installation
+  - title: AFTERWARD // Feature
+    thumbnail: /media/16-afterward-feature.jpg
+    categories:
+      - documentary
+  - title: "AMITYVILLE: An Origin Story // Series"
+    thumbnail: /media/02-amityville-an-origin-story-series.jpeg
+    categories:
+      - documentary
+      - narrative
+  - title: BMW + Jeff Koons // Commercial
+    thumbnail: /media/03-bmw-jeff-koons-commercial.jpeg
+    categories:
+      - commercial-branded
+  - title: BOXING MOM // Short
+    thumbnail: /media/14-boxing-mom-short.jpg
+    categories:
+      - documentary
+  - title: CREATORS FOR CHANGE // Branded Series
+    thumbnail: /media/13-creators-for-change-branded-series.jpg
+    categories:
+      - commercial-branded
+  - title: "DIRECTOR'S REEL // Jack Riccobono"
+    thumbnail: /media/01-directors-reel-jack-riccobono.jpg
+    categories:
+      - narrative
+  - title: "DON'T CRY // Short"
+    thumbnail: /media/10-dont-cry-short.jpeg
+    categories:
+      - narrative
+  - title: END OF SUMMER // Brand Film
+    thumbnail: /media/12-end-of-summer-brand-film.jpg
+    categories:
+      - commercial-branded
+  - title: FEIT // Brand Film
+    thumbnail: /media/08-feit-brand-film.png
+    categories:
+      - commercial-branded
+  - title: FIRST STEP // Series
+    thumbnail: /media/17-first-step-series.jpg
+    categories:
+      - commercial-branded
+  - title: INSPIRED BY SPORT // Series
+    thumbnail: /media/06-inspired-by-sport-series.jpeg
+    categories:
+      - documentary
+      - commercial-branded
+  - title: KILLER // Short
+    thumbnail: /media/09-killer-short.jpeg
+    categories:
+      - narrative
+  - title: MAN vs MACHINE // Installation
+    thumbnail: /media/19-man-vs-machine-installation.jpg
+    categories:
+      - installation
+  - title: RAGE FOR SALE // Short
+    thumbnail: /media/21-rage-for-sale-short.jpg
+    categories:
+      - narrative
+  - title: Sample for Dr Dre
+    thumbnail: /media/24-sample-for-dr-dre.jpeg
+    categories: "[]"
+  - title: TEA IN CHINA // Commercial
+    thumbnail: /media/07-tea-in-china-commercial.jpg
+    categories:
+      - commercial-branded
+  - title: TEL GOD TENKI // Short
+    thumbnail: /media/11-tel-god-tenki-short.jpg
+    categories:
+      - narrative
+  - title: THE COLLECTOR // Short
+    thumbnail: /media/20-the-collector-short.jpg
+    categories:
+      - documentary
+  - title: THE RIB // Short
+    thumbnail: /media/18-the-rib-short.png
+    categories:
+      - narrative
+  - title: THE SACRED FOOD // Short
+    thumbnail: /media/15-the-sacred-food-short.jpg
+    categories:
+      - documentary
+  - title: THE SEVENTH FIRE // Feature
+    thumbnail: /media/05-the-seventh-fire-feature.jpg
+    categories:
+      - documentary
