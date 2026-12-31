@@ -1,4 +1,8 @@
 items:
+  - title: RAGE FOR SALE // Short
+    thumbnail: /media/21-rage-for-sale-short.jpg
+    categories:
+      - narrative
   - title: WHITE EARTH STORIES // Photography Book
     thumbnail: /media/22-white-earth-stories-photography-book.jpg
     categories:
@@ -32,11 +36,11 @@ items:
     thumbnail: /media/13-creators-for-change-branded-series.jpg
     categories:
       - commercial-branded
-  - title: "DIRECTOR'S REEL // Jack Riccobono"
+  - title: DIRECTOR'S REEL // Jack Riccobono
     thumbnail: /media/01-directors-reel-jack-riccobono.jpg
     categories:
       - narrative
-  - title: "DON'T CRY // Short"
+  - title: DON'T CRY // Short
     thumbnail: /media/10-dont-cry-short.jpeg
     categories:
       - narrative
@@ -65,13 +69,9 @@ items:
     thumbnail: /media/19-man-vs-machine-installation.jpg
     categories:
       - installation
-  - title: RAGE FOR SALE // Short
-    thumbnail: /media/21-rage-for-sale-short.jpg
-    categories:
-      - narrative
   - title: Sample for Dr Dre
     thumbnail: /media/24-sample-for-dr-dre.jpeg
-    categories: "[]"
+    categories: []
   - title: TEA IN CHINA // Commercial
     thumbnail: /media/07-tea-in-china-commercial.jpg
     categories:
