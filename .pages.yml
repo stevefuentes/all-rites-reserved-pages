@@ -12,7 +12,7 @@ content:
         type: object
         list:
           collapsible:
-            summary: "{index}. {title}"
+            summary: "{title}"
         fields:
           - name: title
             type: string
@@ -31,6 +31,22 @@ content:
                 - { value: documentary, label: Documentary }
                 - { value: commercial-branded, label: Commercial / Branded }
                 - { value: installation, label: Installation }
+  - name: vault
+    label: Vault
+    type: file
+    path: content/vault.yml
+    fields:
+      - name: items
+        label: Vault
+        type: object
+        list:
+          collapsible:
+            summary: "{title}"
+        fields:
+          - name: title
+            type: string
+          - name: thumbnail
+            type: image
   - name: facts
     label: Facts
     type: file
