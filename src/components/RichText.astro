@@ -1,0 +1,24 @@
+---
+import { marked } from 'marked';
+
+interface Props {
+  content?: string;
+  class?: string;
+}
+
+const { content = '', class: className } = Astro.props;
+
+function decodeEntities(value: string): string {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+const normalized = content ? decodeEntities(content).trim() : '';
+const html = normalized ? (marked.parse(normalized, { async: false }) as string) : '';
+---
+
+{html && <div class={className} set:html={html} />}

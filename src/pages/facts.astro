@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RichText from '../components/RichText.astro';
+
+import styles from '../css/facts.module.css';
+const [factsEntry] = await getCollection('facts');
+const facts = factsEntry?.data;
+---
+
+
+<BaseLayout title="Facts">  
+  <section class={styles.facts}>
+    {facts.image && <img src={facts.image} alt="Jack Riccobono" />}
+    <RichText content={facts.bio} />
+  </section>
+</BaseLayout>

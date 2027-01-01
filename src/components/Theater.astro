@@ -42,6 +42,10 @@ import styles from '../css/Theater.module.css';
 
   let lastTrigger: HTMLElement | null = null;
 
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
   function setTheaterState(open: boolean) {
     if (!theater) return;
     theater.dataset.open = String(open);
@@ -49,7 +53,20 @@ import styles from '../css/Theater.module.css';
     theater.toggleAttribute('inert', !open);
   }
 
-  // Ensure initial state is locked out of Tab order even on client navigations
+  function snapToTop() {
+    const html = document.documentElement;
+    const scroller = (document.scrollingElement || html) as HTMLElement;
+    html.style.setProperty('scroll-behavior', 'auto', 'important');
+    scroller.scrollTop = 0;
+    document.body.scrollTop = 0;
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      scroller.scrollTop = 0;
+      window.scrollTo(0, 0);
+      html.style.removeProperty('scroll-behavior');
+    });
+  }
+
   setTheaterState(false);
 
   function closeTheater() {
@@ -62,9 +79,11 @@ import styles from '../css/Theater.module.css';
       el.setAttribute('aria-pressed', 'false');
     });
 
-    if (lastTrigger && document.contains(lastTrigger)) {
-      lastTrigger.focus({ preventScroll: true });
+    if (document.activeElement instanceof HTMLElement && theater.contains(document.activeElement)) {
+      document.activeElement.blur();
     }
+
+    snapToTop();
     lastTrigger = null;
   }
 
@@ -116,12 +135,9 @@ import styles from '../css/Theater.module.css';
       ? `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&byline=0&portrait=0&title=0`
       : '';
 
-    closeBtn?.focus({ preventScroll: true });
-
+    snapToTop();
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-       document.body.scrollIntoView({ behavior: 'instant', block: 'start' });
-      });
+      closeBtn?.focus({ preventScroll: true });
     });
   });
 
