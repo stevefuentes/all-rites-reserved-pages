@@ -1,7 +1,7 @@
 items:
   - title: Boat
-    thumbnail: /media/boat.webp
+    image: /media/boat.webp
   - title: Chicken Ladies
-    thumbnail: /media/Chicken+Loop+2-high.gif
+    image: /media/Chicken+Loop+2-high.gif
   - title: Jellyfish
-    thumbnail: /media/Vegas+Jelly+2.webp
+    image: /media/Vegas+Jelly+2.webp
