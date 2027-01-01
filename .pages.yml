@@ -55,7 +55,7 @@ content:
         fields:
           - name: title
             type: string
-          - name: thumbnail
+          - name: image
             type: image
   - name: theme
     label: Theme
