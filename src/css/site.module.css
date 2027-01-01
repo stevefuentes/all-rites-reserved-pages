@@ -15,7 +15,7 @@ body{
     height: 100%;
     width: 100%;
     padding:0;
-    scroll-behavior: auto; 
+    scroll-behavior: auto;
 }
 body, button{
     font-family: "Noto Serif", serif;
@@ -26,6 +26,7 @@ body, button{
     "wdth" 100;
 }
 main{
+    min-height: calc(100vh - 150px);
     max-width: var(--max-site-width);
     margin:  0 auto;
     padding: 0 var(--site-padding);

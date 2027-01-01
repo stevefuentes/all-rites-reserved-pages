@@ -3,7 +3,7 @@ footer{
     color: #000;
     padding: 20px;
     >div{
-    max-width: var(--max-site-width);
-    margin: 0 auto;
+        max-width: var(--max-site-width);
+        margin: 0 auto;
     }
 }
