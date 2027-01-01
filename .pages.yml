@@ -31,6 +31,16 @@ content:
                 - { value: documentary, label: Documentary }
                 - { value: commercial-branded, label: Commercial / Branded }
                 - { value: installation, label: Installation }
+  
+  - name: facts
+    label: Facts
+    type: file
+    path: content/facts.yml
+    fields:
+      - name: image
+        type: image
+      - name: bio
+        type: rich-text
   - name: vault
     label: Vault
     type: file
@@ -47,16 +57,6 @@ content:
             type: string
           - name: thumbnail
             type: image
-  - name: facts
-    label: Facts
-    type: file
-    path: content/facts.yml
-    fields:
-      - name: image
-        type: image
-      - name: bio
-        type: rich-text
-    
   - name: theme
     label: Theme
     type: file
